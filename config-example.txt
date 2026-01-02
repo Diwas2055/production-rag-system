@@ -1,0 +1,183 @@
+# =============================================================================
+# RAG SYSTEM CONFIGURATION (YAML)
+# =============================================================================
+# This is the main configuration file for the Production RAG System.
+# Copy this file to 'config.yaml' and customize for your environment.
+
+# =============================================================================
+# ENVIRONMENT SETTINGS
+# =============================================================================
+environment: development  # development, staging, production
+debug: true
+log_level: INFO
+log_file: ./logs/rag_system.log
+
+# =============================================================================
+# API SERVER CONFIGURATION
+# =============================================================================
+api_host: "0.0.0.0"
+api_port: 8000
+api_workers: 4
+
+# =============================================================================
+# DIRECTORY PATHS
+# =============================================================================
+data_dir: "./data"
+persist_dir: "./chroma_db"
+log_dir: "./logs"
+
+# =============================================================================
+# AI PROVIDERS CONFIGURATION
+# =============================================================================
+
+# Primary AI Model Configuration
+primary_model:
+  provider: openai
+  model_name: gpt-4-turbo-preview
+  api_key: "your-openai-api-key-here"  # Will be masked in logs
+  temperature: 0.0
+  max_tokens: null
+
+# Fallback Models (optional)
+fallback_models:
+  - provider: anthropic
+    model_name: claude-3-sonnet-20240229
+    api_key: "your-anthropic-api-key-here"
+    temperature: 0.0
+    max_tokens: 4096
+  
+  - provider: google
+    model_name: gemini-pro
+    api_key: "your-google-api-key-here"
+    temperature: 0.0
+
+# Legacy API Keys (for backward compatibility)
+openai_api_key: "your-openai-api-key-here"
+openai_model: gpt-4-turbo-preview
+
+anthropic_api_key: "your-anthropic-api-key-here"
+google_api_key: "your-google-api-key-here"
+
+# Azure OpenAI Configuration
+azure_openai_endpoint: "https://your-resource.openai.azure.com/"
+azure_openai_api_key: "your-azure-openai-key"
+azure_openai_api_version: "2023-12-01-preview"
+
+# Ollama Configuration (for local models)
+ollama_base_url: "http://localhost:11434"
+
+# =============================================================================
+# VECTOR DATABASE CONFIGURATION
+# =============================================================================
+vector_db:
+  provider: chroma  # chroma, pinecone, weaviate, qdrant
+  collection_name: documents
+  api_key: null  # Required for Pinecone, Weaviate, Qdrant
+  environment: null  # Required for Pinecone
+  connection_string: null  # Custom connection string if needed
+
+# =============================================================================
+# REDIS CACHING CONFIGURATION
+# =============================================================================
+redis:
+  host: localhost
+  port: 6379
+  db: 0
+  password: null  # Set if Redis requires authentication
+  enabled: true
+
+# =============================================================================
+# RAG SYSTEM CONFIGURATION
+# =============================================================================
+rag:
+  # Document Processing
+  chunk_size: 512
+  chunk_overlap: 50
+  
+  # Retrieval Settings
+  retrieval_k: 10
+  hybrid_search: true
+  use_reranking: false
+  
+  # Embedding Configuration
+  embedding_model: text-embedding-3-large
+  embedding_dimensions: 1536
+
+# =============================================================================
+# PRODUCTION CONFIGURATION EXAMPLE
+# =============================================================================
+# For production environments, consider this configuration:
+
+# Production Environment Example (uncomment and modify as needed):
+# environment: production
+# debug: false
+# log_level: WARNING
+# 
+# api_workers: 8  # Scale based on CPU cores
+# 
+# primary_model:
+#   provider: openai
+#   model_name: gpt-4-turbo-preview
+#   api_key: "sk-prod-key-here"
+#   temperature: 0.0
+# 
+# fallback_models:
+#   - provider: anthropic
+#     model_name: claude-3-sonnet-20240229
+#     api_key: "prod-anthropic-key"
+#   - provider: azure
+#     model_name: gpt-4
+#     api_key: "prod-azure-key"
+# 
+# vector_db:
+#   provider: pinecone
+#   api_key: "prod-pinecone-key"
+#   environment: "us-east-1-aws"
+#   collection_name: "production-docs"
+# 
+# redis:
+#   host: "redis-cluster.example.com"
+#   port: 6379
+#   password: "redis-prod-password"
+#   enabled: true
+# 
+# rag:
+#   chunk_size: 512
+#   retrieval_k: 15
+#   hybrid_search: true
+#   use_reranking: true
+
+# =============================================================================
+# DEVELOPMENT CONFIGURATION EXAMPLE
+# =============================================================================
+# For local development, this minimal configuration works:
+
+# Development Environment Example:
+# environment: development
+# debug: true
+# 
+# primary_model:
+#   provider: openai
+#   model_name: gpt-3.5-turbo
+#   api_key: "your-dev-openai-key"
+# 
+# vector_db:
+#   provider: chroma
+#   collection_name: "dev-docs"
+# 
+# redis:
+#   enabled: false  # Disable caching for development
+# 
+# rag:
+#   chunk_size: 256
+#   retrieval_k: 5
+#   hybrid_search: false
+
+# =============================================================================
+# SECURITY NOTES
+# =============================================================================
+# 1. Never commit this file with real API keys to version control
+# 2. Use environment variables for sensitive values in production
+# 3. API keys are automatically masked in logs and exports
+# 4. Consider using secret management systems for production deployments
+# 5. Rotate API keys regularly

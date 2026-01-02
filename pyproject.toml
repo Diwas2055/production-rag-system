@@ -7,7 +7,7 @@ name = "production-rag-system"
 version = "1.0.0"
 description = "Production-ready RAG system with 10K+ QPS capability"
 authors = [
-    {name = "Production RAG Team", email = "team@example.com"},
+    {name = "Diwash Bhandari", email = "diwasb54@gmail.com"},
 ]
 readme = "README.md"
 requires-python = ">=3.11"
